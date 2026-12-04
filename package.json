@@ -1,0 +1,14 @@
+{
+  "name": "slg-global-markets",
+  "version": "1.0.0",
+  "description": "SLG Global Markets - Institutional Trading Terminal, Arbitrage Scanner & SMC Academy",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "dependencies": {}
+}

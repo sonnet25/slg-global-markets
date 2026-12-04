@@ -1,0 +1,182 @@
+:root {
+  --bg-void: #050507;
+  --bg-surface: #0b0c10;
+  --bg-card: rgba(16, 18, 24, 0.78);
+  --border-gold: rgba(212, 175, 55, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --gold-bright: #f7e491;
+  --gold-primary: #d4af37;
+  --gold-deep: #997619;
+  --text-primary: #f4f1ea;
+  --text-muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.11), transparent 34%),
+    radial-gradient(circle at 88% 18%, rgba(170, 130, 32, 0.08), transparent 30%),
+    linear-gradient(180deg, #050507 0%, #090a0e 55%, #050507 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Metallic Gold Animated Text */
+.text-metallic-gold {
+  background: linear-gradient(
+    115deg,
+    #b6891d 0%,
+    #f6e27a 28%,
+    #d4af37 50%,
+    #fff0a8 72%,
+    #aa7c11 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* Luxury Metallic Gold Button */
+.btn-gold {
+  background: linear-gradient(135deg, #f3dc7e 0%, #d4af37 50%, #9b7316 100%);
+  color: #09090b;
+  font-weight: 700;
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn-outline-gold {
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(212, 175, 55, 0.06);
+  color: var(--gold-bright);
+  transition: all 0.25s ease;
+}
+
+.btn-outline-gold:hover {
+  border-color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.16);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.18);
+}
+
+/* Glassmorphism Luxury Cards */
+.glass-card {
+  background: linear-gradient(160deg, rgba(22, 24, 32, 0.86) 0%, rgba(10, 11, 15, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-gold);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7), 0 0 28px rgba(212, 175, 55, 0.09);
+}
+
+.broker-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Floating Badge & Live Pulse */
+.float-badge {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #10b981;
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid #10b981;
+  animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  80%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Price Tick Flash */
+@keyframes flashUp {
+  0% { background-color: rgba(16, 185, 129, 0.25); }
+  100% { background-color: transparent; }
+}
+
+@keyframes flashDown {
+  0% { background-color: rgba(239, 68, 68, 0.25); }
+  100% { background-color: transparent; }
+}
+
+.tick-up { animation: flashUp 0.7s ease-out; }
+.tick-down { animation: flashDown 0.7s ease-out; }
+
+/* Scroll Reveal (Framer/AOS style) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Terminal Grid Overlay */
+.terminal-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #07080b; }
+::-webkit-scrollbar-thumb { background: #2d2614; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d4af37; }
