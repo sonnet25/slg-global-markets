@@ -38,9 +38,10 @@
   <!-- TOP NAVIGATION -->
   <header class="sticky top-0 z-50 border-b border-gold-500/15 bg-[#050507]/85 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <!-- Brand Logo: SLG -->
+      <!-- Brand Logo (Config / Env Driven Support for JPG/PNG/SVG via data-env-brand-logo) -->
       <a href="#top" class="group flex items-center gap-3">
-        <div class="relative flex h-11 w-11 items-center justify-center rounded-xl border border-gold-500/40 bg-gradient-to-br from-[#1a160b] to-[#08080b] shadow-[0_0_20px_rgba(212,175,55,0.2)] transition group-hover:scale-105">
+        <div id="brand-logo-wrap" class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-gold-500/40 bg-gradient-to-br from-[#1a160b] to-[#08080b] shadow-[0_0_20px_rgba(212,175,55,0.2)] transition group-hover:scale-105" data-env-brand-logo="">
+          <!-- Fallback Inline SVG Logo -->
           <svg viewBox="0 0 64 64" class="h-7 w-7" aria-hidden="true">
             <defs>
               <linearGradient id="slgGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -391,36 +392,71 @@
       </div>
     </section>
 
-   <!-- SECTION 6: FOUNDER'S WELCOME LETTER (.env Driven) -->
-<section id="founder" class="border-t border-white/5 bg-[#07080c] py-16">
-  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 reveal">
-    <div class="glass-card rounded-3xl border border-gold-500/25 p-8 sm:p-12">
-      <div class="grid items-center gap-8 md:grid-cols-12">
-        <div class="md:col-span-4 text-center">
-          <div id="founder-avatar-wrap" class="mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-2xl border-2 border-gold-500/40 bg-gradient-to-br from-[#1d180c] to-black shadow-[0_0_35px_rgba(212,175,55,0.18)]">
-            <!-- Direct Image Tag for your Profile Photo -->
-            <img 
-              src="public/Sonnet_Image_40hxb640hxb640hx.png" 
-              alt="SG Sonnet - Founder" 
-              class="h-full w-full object-cover"
-            />
+    <!-- NEW SECTION: ENGINE DATA SCANNING SPEED LED PANEL (Placed directly above Founder section) -->
+    <section class="py-8 border-t border-white/5 bg-[#050609]">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-2xl border border-gold-500/20 p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="relative flex h-3 w-3 items-center justify-center">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Telemetry Engine Status</span>
+              <div class="text-sm font-bold text-white">Live Data Scanning Speed &amp; Throughput</div>
+            </div>
           </div>
-          <h3 id="founder-name" class="font-display mt-4 text-xl font-bold text-white">SG Sonnet</h3>
-          <p id="founder-title" class="mt-1 text-xs font-semibold uppercase tracking-widest text-gold-400">Founder &amp; Lead Strategist</p>
-          <p id="founder-bio" class="mt-3 text-xs leading-relaxed text-zinc-400">Quantitative trader and developer specializing in automated algorithmic execution and institutional market structure.</p>
-        </div>
-
-        <div class="md:col-span-8">
-          <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Founder's Welcome Letter</span>
-          <h2 class="font-display mt-1 text-2xl font-bold text-white sm:text-3xl">Building a Disciplined Global Trading Desk</h2>
-          <div id="founder-letter" class="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
-            <p>Welcome to SLG Global Markets. Our mission is to bridge advanced algorithmic execution with institutional risk management across global asset classes.</p>
+          <div class="flex flex-wrap items-center gap-4 text-right">
+            <div class="rounded-xl border border-white/10 bg-black/50 px-4 py-2">
+              <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Scan Latency</div>
+              <div id="led-scan-latency" class="font-mono-num text-sm font-bold text-emerald-400">14ms</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-black/50 px-4 py-2">
+              <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Throughput</div>
+              <div id="led-scan-speed" class="font-mono-num text-sm font-bold text-gold-300">1,240 ticks/sec</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-black/50 px-4 py-2">
+              <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Engine Status</div>
+              <div id="led-engine-status" class="font-mono-num text-sm font-bold text-emerald-300">OPTIMIZED</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+
+    <!-- SECTION 6: FOUNDER'S WELCOME LETTER (.env Driven: Supports JPG, PNG, WebP via keywords founder, image, avatar, photo) -->
+    <section id="founder" class="border-t border-white/5 bg-[#07080c] py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 reveal">
+        <div class="glass-card rounded-3xl border border-gold-500/25 p-8 sm:p-12">
+          <div class="grid items-center gap-8 md:grid-cols-12">
+            <div class="md:col-span-4 text-center">
+              <div id="founder-avatar-wrap" class="mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-2xl border-2 border-gold-500/40 bg-gradient-to-br from-[#1d180c] to-black shadow-[0_0_35px_rgba(212,175,55,0.18)]" data-env-founder-image="">
+                <!-- Direct Config/Env Hydrated Image Tag supporting JPG/PNG/WebP -->
+                <img 
+                  id="founder-img-element"
+                  src="public/Sonnet_Image_40hxb640hxb640hx.png" 
+                  alt="SG Sonnet - Founder" 
+                  class="h-full w-full object-cover"
+                  onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80'"
+                />
+              </div>
+              <h3 id="founder-name" class="font-display mt-4 text-xl font-bold text-white">SG Sonnet</h3>
+              <p id="founder-title" class="mt-1 text-xs font-semibold uppercase tracking-widest text-gold-400">Founder &amp; Lead Strategist</p>
+              <p id="founder-bio" class="mt-3 text-xs leading-relaxed text-zinc-400">Quantitative trader and developer specializing in automated algorithmic execution and institutional market structure.</p>
+            </div>
+
+            <div class="md:col-span-8">
+              <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Founder's Welcome Letter</span>
+              <h2 class="font-display mt-1 text-2xl font-bold text-white sm:text-3xl">Building a Disciplined Global Trading Desk</h2>
+              <div id="founder-letter" class="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
+                <p>Welcome to SLG Global Markets. Our mission is to bridge advanced algorithmic execution with institutional risk management across global asset classes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER & LEGAL COMPLIANCE -->
   <footer class="border-t border-gold-500/15 bg-black py-12">
