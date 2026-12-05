@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLG Global Markets | Institutional Trading Terminal & Arbitrage Portal</title>
+  <meta name="description" content="Real-time Forex, Crypto, Commodities, and Global Equities terminal with cross-venue arbitrage scanning, TradingView live execution charts, and SMC/ICT institutional education." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              300: '#F7E491',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#AA8220',
+              700: '#7D5C10'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-50 border-b border-gold-500/15 bg-[#050507]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Logo (Config / Env Driven Support for JPG/PNG/SVG via data-env-brand-logo) -->
+      <a href="#top" class="group flex items-center gap-3">
+        <div id="brand-logo-wrap" class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-gold-500/40 bg-gradient-to-br from-[#1a160b] to-[#08080b] shadow-[0_0_20px_rgba(212,175,55,0.2)] transition group-hover:scale-105" data-env-brand-logo="">
+          <!-- Fallback Inline SVG Logo -->
+          <svg viewBox="0 0 64 64" class="h-7 w-7" aria-hidden="true">
+            <defs>
+              <linearGradient id="slgGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7E491" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#997619" />
+              </linearGradient>
+            </defs>
+            <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="none" stroke="url(#slgGoldGrad)" stroke-width="2.5" />
+            <path d="M22 23h20l-6 6H24v4h14l4 6v7H20l5-6h12v-3H22z" fill="url(#slgGoldGrad)" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-lg font-bold tracking-[0.2em] text-metallic-gold">SLG</div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.26em] text-zinc-400">Global Markets</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider text-zinc-300 lg:flex">
+        <a href="#markets" class="transition hover:text-gold-300">Live Scanner</a>
+        <a href="#arbitrage" class="transition hover:text-gold-300">Arbitrage Engine</a>
+        <a href="#terminal" class="transition hover:text-gold-300">Charts & Macro</a>
+        <a href="#brokers" class="transition hover:text-gold-300">Broker Portals</a>
+        <a href="#academy" class="transition hover:text-gold-300">SMC Academy</a>
+        <a href="#founder" class="transition hover:text-gold-300">Founder</a>
+      </nav>
+
+      <!-- Status & Admin Studio Button -->
+      <div class="flex items-center gap-3">
+        <div class="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 sm:flex">
+          <span class="live-dot"></span>
+          <span id="ws-status-label">LIVE FEEDS</span>
+        </div>
+        <button id="open-admin-btn" type="button" class="btn-outline-gold rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-wider">
+          Admin Studio
+        </button>
+      </div>
+    </div>
+
+    <!-- TradingView Official Ticker Tape Widget -->
+    <div class="border-t border-white/5 bg-black/60">
+      <div class="tradingview-widget-container" id="tv-ticker-tape">
+        <div class="tradingview-widget-container__widget"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="terminal-grid-bg relative overflow-hidden border-b border-white/5 pb-16 pt-14 sm:pt-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7 reveal">
+            <div class="float-badge mb-5 inline-flex items-center gap-2.5 rounded-full border border-gold-500/35 bg-gold-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-300">
+              <span class="live-dot"></span>
+              Zero Simulated Data · Direct Exchange & Yahoo Liquidity Feeds
+            </div>
+
+            <h1 class="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Institutional <span class="text-metallic-gold">Execution</span> &amp; Real-Time Arbitrage Intelligence
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+              Welcome to <strong class="text-white">SLG Global Markets</strong>. Monitor live global equities, commodities, Tier-1 Forex pairs, and sub-second cryptocurrency orderbooks alongside cross-venue arbitrage spreads and SMC/ICT institutional research.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#markets" class="btn-gold rounded-xl px-6 py-3.5 text-sm uppercase tracking-wider">
+                Launch Live Scanner
+              </a>
+              <a href="#arbitrage" class="btn-outline-gold rounded-xl px-6 py-3.5 text-sm font-semibold uppercase tracking-wider">
+                Open Arbitrage Desk
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Telemetry Summary Card -->
+          <div class="lg:col-span-5 reveal">
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">SLG Telemetry Core</span>
+                  <h2 class="mt-0.5 text-lg font-bold text-white">Real-Time Liquidity Pulse</h2>
+                </div>
+                <span class="rounded-md border border-gold-500/30 bg-gold-500/10 px-2.5 py-1 font-mono-num text-xs text-gold-300" id="utc-clock">--:--:-- UTC</span>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-4">
+                <div class="rounded-xl border border-white/5 bg-black/40 p-4">
+                  <div class="text-xs text-zinc-400">Tracked Assets</div>
+                  <div class="mt-1 font-mono-num text-2xl font-bold text-white" id="stat-asset-count">--</div>
+                  <div class="mt-1 text-[11px] text-emerald-400">Live REST + WSS</div>
+                </div>
+                <div class="rounded-xl border border-white/5 bg-black/40 p-4">
+                  <div class="text-xs text-zinc-400">Arbitrage Venues</div>
+                  <div class="mt-1 font-mono-num text-2xl font-bold text-gold-300" id="stat-venue-count">6</div>
+                  <div class="mt-1 text-[11px] text-zinc-400">Cross-Exchange Books</div>
+                </div>
+                <div class="rounded-xl border border-white/5 bg-black/40 p-4">
+                  <div class="text-xs text-zinc-400">Top Arb Spread</div>
+                  <div class="mt-1 font-mono-num text-2xl font-bold text-emerald-400" id="stat-top-spread">--%</div>
+                  <div class="mt-1 text-[11px] text-zinc-400" id="stat-top-pair">Scanning...</div>
+                </div>
+                <div class="rounded-xl border border-white/5 bg-black/40 p-4">
+                  <div class="text-xs text-zinc-400">Telegram CMS</div>
+                  <div class="mt-1 font-mono-num text-sm font-bold text-white" id="stat-cms-status">Checking...</div>
+                  <div class="mt-1 text-[11px] text-gold-400">Admin Webhook Ready</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: REAL-TIME MULTI-ASSET MARKET SCANNER -->
+    <section id="markets" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Real-Time Data Feed</span>
+            <h2 class="font-display mt-1 text-3xl font-bold text-white">Global Market Scanner &amp; Signals</h2>
+            <p class="mt-1 text-sm text-zinc-400">Live pricing, 24h delta, 14-period RSI, and EMA(9/21) bias derived strictly from real-time candles.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="market-filter-tabs">
+            <button data-cat="all" class="filter-tab btn-gold rounded-lg px-3.5 py-2 text-xs uppercase tracking-wider">All</button>
+            <button data-cat="forex" class="filter-tab btn-outline-gold rounded-lg px-3.5 py-2 text-xs uppercase tracking-wider">Forex</button>
+            <button data-cat="crypto" class="filter-tab btn-outline-gold rounded-lg px-3.5 py-2 text-xs uppercase tracking-wider">Crypto</button>
+            <button data-cat="commodities" class="filter-tab btn-outline-gold rounded-lg px-3.5 py-2 text-xs uppercase tracking-wider">XAU / Oil</button>
+            <button data-cat="stocks" class="filter-tab btn-outline-gold rounded-lg px-3.5 py-2 text-xs uppercase tracking-wider">Global Stocks</button>
+          </div>
+        </div>
+
+        <div class="glass-card overflow-hidden rounded-2xl reveal">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b border-gold-500/20 bg-black/50 text-[11px] font-bold uppercase tracking-wider text-gold-300">
+                <tr>
+                  <th class="px-5 py-4">Instrument</th>
+                  <th class="px-5 py-4">Class</th>
+                  <th class="px-5 py-4 text-right">Live Price</th>
+                  <th class="px-5 py-4 text-right">24h Change</th>
+                  <th class="px-5 py-4 text-center">RSI (14)</th>
+                  <th class="px-5 py-4">Market Bias</th>
+                  <th class="px-5 py-4">Signal</th>
+                  <th class="px-5 py-4 text-right">Chart</th>
+                </tr>
+              </thead>
+              <tbody id="markets-table-body" class="divide-y divide-white/5">
+                <tr>
+                  <td colspan="8" class="px-5 py-10 text-center text-zinc-400">Connecting to live institutional data bridges...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/5 bg-black/40 px-5 py-3 text-xs text-zinc-400">
+            <span>Sources: Binance Vision WSS/REST &amp; Yahoo Finance Live Quotes (No simulated numbers).</span>
+            <span id="markets-last-sync" class="font-mono-num">Syncing...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: REAL-TIME ARBITRAGE SCANNER ENGINE -->
+    <section id="arbitrage" class="border-y border-white/5 bg-[#07080c] py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Cross-Venue Liquidity Engine</span>
+            <h2 class="font-display mt-1 text-3xl font-bold text-white">Real-Time Arbitrage Scanner</h2>
+            <p class="mt-1 text-sm text-zinc-400">Simultaneously compares live top-of-book Bid/Ask quotes across 6 major exchanges.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="refresh-arb-btn" type="button" class="btn-gold rounded-xl px-4 py-2.5 text-xs uppercase tracking-wider">
+              Scan Liquidity Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Exchange Health Bar -->
+        <div id="arb-venues-bar" class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 reveal"></div>
+
+        <!-- Arbitrage Signals Table -->
+        <div class="glass-card overflow-hidden rounded-2xl reveal">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b border-gold-500/20 bg-black/60 text-[11px] font-bold uppercase tracking-wider text-gold-300">
+                <tr>
+                  <th class="px-5 py-4">Pair</th>
+                  <th class="px-5 py-4">Buy Venue (Lowest Ask)</th>
+                  <th class="px-5 py-4">Sell Venue (Highest Bid)</th>
+                  <th class="px-5 py-4 text-right">Gross Spread</th>
+                  <th class="px-5 py-4 text-right">Est. Net (After 0.10% Fee)</th>
+                  <th class="px-5 py-4 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="arbitrage-table-body" class="divide-y divide-white/5">
+                <tr>
+                  <td colspan="6" class="px-5 py-10 text-center text-zinc-400">Querying 6 liquidity orderbooks...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LIVE TRADINGVIEW CHART & MACRO ECONOMIC CALENDAR -->
+    <section id="terminal" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Official Embedded Portals</span>
+            <h2 class="font-display mt-1 text-3xl font-bold text-white">TradingView Terminal &amp; Macro News</h2>
+            <p class="mt-1 text-sm text-zinc-400">Click any asset in the scanner above to load its live TradingView chart instantly.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-tv="OANDA:XAUUSD" class="tv-quick-btn btn-outline-gold rounded-lg px-3 py-1.5 text-xs font-semibold">XAUUSD</button>
+            <button data-tv="BINANCE:BTCUSDT" class="tv-quick-btn btn-outline-gold rounded-lg px-3 py-1.5 text-xs font-semibold">BTCUSDT</button>
+            <button data-tv="FX:EURUSD" class="tv-quick-btn btn-outline-gold rounded-lg px-3 py-1.5 text-xs font-semibold">EURUSD</button>
+            <button data-tv="NASDAQ:NDX" class="tv-quick-btn btn-outline-gold rounded-lg px-3 py-1.5 text-xs font-semibold">NAS100</button>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          <!-- TradingView Interactive Chart -->
+          <div class="glass-card overflow-hidden rounded-2xl p-2 lg:col-span-8 reveal">
+            <div id="tv-advanced-chart" class="h-[540px] w-full rounded-xl overflow-hidden bg-[#0a0b0f]"></div>
+          </div>
+
+          <!-- Official Macro Calendar & Forex Factory Direct Window -->
+          <div class="flex flex-col gap-5 lg:col-span-4 reveal">
+            <div class="glass-card flex-1 overflow-hidden rounded-2xl p-4 flex flex-col">
+              <div class="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-white">Economic Events Calendar</h3>
+                  <p class="text-[11px] text-zinc-400">High-impact macro releases (UTC)</p>
+                </div>
+                <a id="ff-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold rounded-lg px-2.5 py-1 text-[11px] font-bold">
+                  Forex Factory ↗
+                </a>
+              </div>
+              <div class="tradingview-widget-container flex-1 min-h-[430px]" id="tv-econ-calendar">
+                <div class="tradingview-widget-container__widget h-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PARTNER BROKER & PLATFORM PORTALS (.env Driven) -->
+    <section id="brokers" class="border-y border-white/5 bg-[#07080c] py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 text-center reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Official Liquidity Partners</span>
+          <h2 class="font-display mt-1 text-3xl font-bold text-white sm:text-4xl">Global Broker &amp; Terminal Portals</h2>
+          <p class="mx-auto mt-2 max-w-2xl text-sm text-zinc-400">
+            Access institutional ECN brokers, Tier-1 exchanges, and algorithmic terminals directly via official partner onboarding portals.
+          </p>
+        </div>
+
+        <div id="brokers-grid" class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 reveal">
+          <!-- Dynamically hydrated from /api/config -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SMC / ICT STRATEGY ACADEMY & TELEGRAM CMS FEED -->
+    <section id="academy" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Institutional Education &amp; Community</span>
+            <h2 class="font-display mt-1 text-3xl font-bold text-white">SMC / ICT Strategy Academy</h2>
+            <p class="mt-1 text-sm text-zinc-400">Live articles, trade frameworks, interactive quizzes, and Zoom seminars managed via Telegram Bot or Admin Studio.</p>
+          </div>
+          <span id="cms-persistence-badge" class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono-num text-[11px] text-zinc-300">
+            Syncing Academy...
+          </span>
+        </div>
+
+        <!-- Core Institutional Concepts Strip -->
+        <div class="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 reveal">
+          <div class="glass-card rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-400">01 · Liquidity Engineering</div>
+            <h3 class="mt-1 font-bold text-white">Buy-Side &amp; Sell-Side Pools</h3>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-400">Identify equal highs/lows, session extremes, and inducement traps before institutional expansion.</p>
+          </div>
+          <div class="glass-card rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-400">02 · Imbalance Delivery</div>
+            <h3 class="mt-1 font-bold text-white">Fair Value Gaps (FVG / BISI)</h3>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-400">Measure institutional displacement and Consequent Encroachment (50% equilibrium) re-entries.</p>
+          </div>
+          <div class="glass-card rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-400">03 · Time &amp; Price</div>
+            <h3 class="mt-1 font-bold text-white">London &amp; NY Killzones</h3>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-400">Align algorithmic macro windows with Power of 3 (Accumulation, Manipulation, Distribution).</p>
+          </div>
+          <div class="glass-card rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-400">04 · Structural Shift</div>
+            <h3 class="mt-1 font-bold text-white">Order Blocks &amp; MSS</h3>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-400">Validate high-probability mitigation blocks only after a clean body-close Market Structure Shift.</p>
+          </div>
+        </div>
+
+        <!-- Dynamic Content Grid: Articles, Strategies, Quizzes, Zoom Seminars -->
+        <div class="grid gap-6 lg:grid-cols-2">
+          <!-- Articles & Strategies -->
+          <div class="space-y-6 reveal">
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="mb-4 flex items-center justify-between text-lg font-bold text-white">
+                <span>Market Research &amp; Articles</span>
+                <span class="text-xs font-normal text-gold-400">Live Desk</span>
+              </h3>
+              <div id="academy-articles" class="space-y-4"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="mb-4 flex items-center justify-between text-lg font-bold text-white">
+                <span>Shared SMC / ICT Strategies</span>
+                <span class="text-xs font-normal text-gold-400">Setups</span>
+              </h3>
+              <div id="academy-strategies" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Quizzes & Zoom Live Seminars -->
+          <div class="space-y-6 reveal">
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="mb-4 flex items-center justify-between text-lg font-bold text-white">
+                <span>Upcoming Zoom Live Seminars</span>
+                <span class="text-xs font-normal text-emerald-400">Community</span>
+              </h3>
+              <div id="academy-seminars" class="space-y-4"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="mb-4 flex items-center justify-between text-lg font-bold text-white">
+                <span>Interactive Event Quizzes</span>
+                <span class="text-xs font-normal text-gold-400">Test Knowledge</span>
+              </h3>
+              <div id="academy-quizzes" class="space-y-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: ENGINE DATA SCANNING SPEED LED PANEL (Placed directly above Founder section) -->
+    <section class="py-8 border-t border-white/5 bg-[#050609]">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-2xl border border-gold-500/20 p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="relative flex h-3 w-3 items-center justify-center">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Telemetry Engine Status</span>
+              <div class="text-sm font-bold text-white">Live Data Scanning Speed &amp; Throughput</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-right">
+            <div class="rounded-xl border border-white/10 bg-black/50 px-4 py-2">
+              <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Scan Latency</div>
+              <div id="led-scan-latency" class="font-mono-num text-sm font-bold text-emerald-400">14ms</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-black/50 px-4 py-2">
+              <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Throughput</div>
+              <div id="led-scan-speed" class="font-mono-num text-sm font-bold text-gold-300">1,240 ticks/sec</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-black/50 px-4 py-2">
+              <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Engine Status</div>
+              <div id="led-engine-status" class="font-mono-num text-sm font-bold text-emerald-300">OPTIMIZED</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FOUNDER'S WELCOME LETTER (.env Driven: Supports JPG, PNG, WebP via keywords founder, image, avatar, photo) -->
+    <section id="founder" class="border-t border-white/5 bg-[#07080c] py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 reveal">
+        <div class="glass-card rounded-3xl border border-gold-500/25 p-8 sm:p-12">
+          <div class="grid items-center gap-8 md:grid-cols-12">
+            <div class="md:col-span-4 text-center">
+              <div id="founder-avatar-wrap" class="mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-2xl border-2 border-gold-500/40 bg-gradient-to-br from-[#1d180c] to-black shadow-[0_0_35px_rgba(212,175,55,0.18)]" data-env-founder-image="">
+                <!-- Direct Config/Env Hydrated Image Tag supporting JPG/PNG/WebP -->
+                <img 
+                  id="founder-img-element"
+                  src="public/Sonnet_Image_40hxb640hxb640hx.png" 
+                  alt="SG Sonnet - Founder" 
+                  class="h-full w-full object-cover"
+                  onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80'"
+                />
+              </div>
+              <h3 id="founder-name" class="font-display mt-4 text-xl font-bold text-white">SG Sonnet</h3>
+              <p id="founder-title" class="mt-1 text-xs font-semibold uppercase tracking-widest text-gold-400">Founder &amp; Lead Strategist</p>
+              <p id="founder-bio" class="mt-3 text-xs leading-relaxed text-zinc-400">Quantitative trader and developer specializing in automated algorithmic execution and institutional market structure.</p>
+            </div>
+
+            <div class="md:col-span-8">
+              <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Founder's Welcome Letter</span>
+              <h2 class="font-display mt-1 text-2xl font-bold text-white sm:text-3xl">Building a Disciplined Global Trading Desk</h2>
+              <div id="founder-letter" class="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
+                <p>Welcome to SLG Global Markets. Our mission is to bridge advanced algorithmic execution with institutional risk management across global asset classes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER & LEGAL COMPLIANCE -->
+  <footer class="border-t border-gold-500/15 bg-black py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-3">
+        <div>
+          <div class="font-display text-xl font-bold tracking-[0.2em] text-metallic-gold">SLG GLOBAL MARKETS</div>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-400">
+            Institutional market intelligence, real-time cross-exchange liquidity scanning, and Smart Money education. Zero fake signals.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-300">Legal &amp; Governance</h4>
+          <ul class="mt-3 space-y-2 text-xs text-zinc-400">
+            <li><a href="/legal#risk-disclosure" class="hover:text-gold-300">Risk Disclosure Statement</a></li>
+            <li><a href="/legal#privacy-policy" class="hover:text-gold-300">Privacy Policy &amp; Data Handling</a></li>
+            <li><a href="/legal#affiliate-disclosure" class="hover:text-gold-300">Partner &amp; Affiliate Disclosure</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-300">Official Channels</h4>
+          <div id="footer-socials" class="mt-3 flex flex-wrap gap-2"></div>
+          <p id="footer-contact" class="mt-3 text-xs text-zinc-500"></p>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-white/10 pt-6 text-[11px] leading-relaxed text-zinc-500">
+        <strong>High-Risk Warning:</strong> Trading leveraged Forex, CFDs, Commodities, and Cryptocurrencies carries a high level of risk and may not be suitable for all investors. SLG Global Markets is an educational and analytical data portal and does not provide personalized investment advice or accept client trading deposits.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADMIN CONTENT STUDIO MODAL (Complements Telegram Bot CMS) -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="glass-card max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-gold-500/35 p-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">SLG Content Manager</span>
+          <h3 class="font-display text-xl font-bold text-white">Admin Studio &amp; Telegram Assistant</h3>
+        </div>
+        <button id="close-admin-btn" type="button" class="rounded-lg border border-white/10 px-3 py-1 text-xs text-zinc-300 hover:border-gold-400 hover:text-white">Close</button>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-gold-500/20 bg-gold-500/5 p-3.5 text-xs text-zinc-300">
+        <strong>Telegram Bot Commands:</strong> Send <code>/help</code>, <code>/article</code>, <code>/strategy</code>, <code>/quiz</code>, or <code>/seminar</code> from your configured <code>ADMIN_CHAT_ID</code>, or publish directly below using <code>ADMIN_PANEL_SECRET</code>.
+      </div>
+
+      <form id="admin-publish-form" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Admin Panel Secret</label>
+          <input id="admin-secret-input" type="password" required placeholder="Enter ADMIN_PANEL_SECRET" class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white outline-none focus:border-gold-400" />
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Content Type</label>
+            <select id="admin-bucket-select" class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white outline-none focus:border-gold-400">
+              <option value="articles">Market Article / Tutorial</option>
+              <option value="strategies">SMC / ICT Strategy</option>
+              <option value="quizzes">Community Quiz</option>
+              <option value="seminars">Zoom Live Seminar</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400" id="admin-meta-label">Category / Pair</label>
+            <input id="admin-meta-input" type="text" placeholder="e.g., XAUUSD / Macro" class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white outline-none focus:border-gold-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400" id="admin-title-label">Title / Quiz Question</label>
+          <input id="admin-title-input" type="text" required placeholder="Enter headline or question..." class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white outline-none focus:border-gold-400" />
+        </div>
+
+        <div id="admin-extra-wrap" class="hidden grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400" id="admin-extra1-label">Extra 1</label>
+            <input id="admin-extra1-input" type="text" class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white outline-none focus:border-gold-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400" id="admin-extra2-label">Extra 2</label>
+            <input id="admin-extra2-input" type="text" class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white outline-none focus:border-gold-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400" id="admin-body-label">Body / Notes / Explanation</label>
+          <textarea id="admin-body-input" rows="4" required placeholder="Enter detailed content..." class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white outline-none focus:border-gold-400"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <span id="admin-form-status" class="text-xs text-zinc-400"></span>
+          <button type="submit" class="btn-gold rounded-xl px-5 py-2.5 text-xs uppercase tracking-wider">Publish Live</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/config-loader.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
